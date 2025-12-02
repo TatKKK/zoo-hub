@@ -1,0 +1,22 @@
+ <header class="main-header h-[120px]">
+  <p-menubar [model]="items" class="custom-menubar" [class.scrolled]="scrolled">
+    <ng-template pTemplate="start">
+     <a routerLink="/" class="flex items-center gap-2 group">
+  <div
+    class="h-12 w-12 rounded-full bg-white/90 flex items-center justify-center
+           shadow-lg ring-2 ring-emerald-400/70
+           transition-transform duration-300
+           group-hover:scale-105 group-hover:animate-pulse"
+  >
+    <img src="../../../assets/images/Logo.png" alt="ZooHub Logo" class="h-10 w-10 object-contain cursor-pointer" />
+  </div>
+</a>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+      <p-button rounded routerLink="/shop">
+        Contact Us
+      </p-button>
+    </ng-template> 
+  </p-menubar>
+</header> 

@@ -1,0 +1,57 @@
+<section>
+  <div class="mb-4">
+    <span class="p-input-icon-left w-full">
+      <i class="pi pi-search"></i>
+      <input pInputText type="text" placeholder="Search products..." class="w-full" [(ngModel)]="searchTerm" />
+    </span>
+  </div>
+
+  @if (loading) {
+  <p-progressSpinner class="block mx-auto my-6" strokeWidth="4"></p-progressSpinner>
+  }
+
+  @if (!loading && products.length === 0) {
+  <div class="text-center py-10 text-base sm:text-lg font-medium text-slate-500">
+    No products found.
+  </div>
+  }
+
+
+  @if (!loading && products.length > 0) {
+  <p-dataView [value]="filteredProducts" layout="grid" [paginator]="true" [rows]="20" [alwaysShowPaginator]="false"
+    class="mt-4">
+
+    <ng-template pTemplate="gridItem" let-product>
+      <div class="col-6 sm:col-4 lg:col-3 xl:col-2 p-2">
+        <article class="group relative bg-white border border-slate-200 rounded-2xl
+                         overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer
+                         hover:-translate-y-1 hover:border-teal-300" (click)="onProductClick(product)">
+          <div class="aspect-4/5 w-full overflow-hidden bg-slate-50">
+            <img [src]="getProductImage(product)" [alt]="product.name"
+              class="h-full w-full object-cover transition group-hover:scale-105" />
+          </div>
+          <div class="p-3 text-center">
+            <h3 class="text-sm font-semibold text-slate-900 truncate">{{ product.name }}</h3>
+            @if (product.brandName) {
+            <p class="text-xs text-slate-500">{{ product.brandName }}</p>
+            }
+            <p class="pt-1 text-base font-bold text-teal-600">
+              {{ product.priceFrom | currency }}
+              @if (product.priceOldFrom) {
+              <span class="text-sm text-slate-400 line-through ml-1">
+                {{ product.priceOldFrom | currency }}
+              </span>
+              }
+            </p>
+          </div>
+          @if (product.hasDiscount) {
+          <span class="absolute top-2 left-2 px-2 py-0.5 text-xs bg-red-500 text-white rounded-full">
+            Sale
+          </span>
+          }
+        </article>
+      </div>
+    </ng-template>
+  </p-dataView>
+  }
+</section>

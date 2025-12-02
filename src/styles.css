@@ -1,1 +1,334 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+
+
+:root{
+
+  --font-heading: 'FigTree', sans-serif; 
+  --font-body: 'Nunito', sans-serif;
+  --fig-tree:"Figtree", sans-serif;
+
+    /* ✍️ TYPOGRAPHY & BASE COLORS */
+  --text-primary: #333333;        /* main text color */
+  --text-secondary: #666666;      /* lighter text / muted labels */
+  --text-on-primary: #ffffff;     /* text on colored buttons or banners */
+
+  
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+     /* From logo */
+  --zoo-brand-red: #d60000;
+  --zoo-brand-green: #008000;
+
+  /* Corgi grass tones (approx) */
+  --zoo-grass-deep: #2f5d1e;
+  --zoo-grass-light: #4d7a38;
+
+  /* Primary discount gradient (coral–peach) */
+  --zoo-discount-gradient: linear-gradient(
+    90deg,
+    #ff8a5c 0%,
+    #ff6f61 40%,
+    #ffb86c 100%
+  );
+
+  /* Softer alt if needed */
+  --zoo-discount-soft: linear-gradient(
+    90deg,
+    #ffd98e 0%,
+    #ffc66a 40%,
+    #ffae5f 100%
+  );
+
+  /* Primary */
+--zoo-red: #D60000;
+--zoo-green: #008000;
+
+/* Natural Greens (from banner) */
+--zoo-grass-deep: #2F5D1E;
+--zoo-grass-mid: #4D7A38;
+--zoo-grass-light: #74A85C;
+
+/* Mint Backgrounds */
+--zoo-mint-main: #F4FFF6;
+--zoo-mint-footer: #F2FFF8;
+--zoo-mint-card-border: #E5F3E8;
+
+/* Warm Accents (from corgi) */
+--zoo-warm-light: #EFD3B0;
+--zoo-warm-mid: #D8B08E;
+
+/* Text Colors */
+--zoo-text-main: #2A2A2A;
+--zoo-text-heading-dark: #2F3B2F;
+--zoo-text-muted: #6B7C6B;
+
+/* Buttons */
+--zoo-btn-green: #00994A;
+--zoo-btn-green-hover: #007A3D;
+
+}
+
+.bg-zoo-discount {
+  background: var(--zoo-discount-gradient);
+}
+
+* {
+    margin: 0;
+}
+*, :after, :before {
+    box-sizing: border-box;
+    position: relative;
+}
+body {
+  font-family: var(--fig-tree);
+  color: var(--text-primary);
+  line-height: 1.3;
+
+
+  /* max-width: 100vw; */
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--primary-green);
+}
+
+.main-header {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 99;  
+}
+
+
+.p-menubar.custom-menubar {
+    border:none;
+    /* padding: 7px 25px; */
+    transition: .3s;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 2rem 2.3rem;
+    background-color: transparent; 
+   
+    border-radius: 50px;
+     transition: 
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+.custom-menubar .p-menubar-start{
+  flex:1;
+  display:flex;
+  justify-content: flex-start;
+}
+.custom-menubar .p-menubar-start{
+  flex:1;
+  display:flex;
+  justify-content: flex-start;
+}
+.custom-menubar .p-menubar-root-list {
+  flex: 2;
+  display: flex;
+  justify-content: center; /* center items */
+}
+
+.custom-menubar .p-menubar-end{
+  flex:1;
+  display:flex;
+  justify-content: flex-end;
+}
+.p-menubar-item-label {
+  font-size:18px;
+  color:white;
+}
+
+.p-menubar-item li:hover{
+  font-size:18px;
+  color:var(--color-zinc-800);
+}
+
+.p-menubar-item-label:hover {
+  font-size:18px;
+  color:var(--color-zinc-800);
+}
+.p-menubar-item-content{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.p-menubar.custom-menubar.scrolled {
+    background-color: rgb(119 136 153 / 0%);  
+    backdrop-filter: blur(8px); 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+
+
+/* Bubble Label */
+.bubble {
+  position: relative;
+  display: inline-block;
+  padding: 5px 15px;
+  font-style: normal;
+  z-index: 1;
+  color: #2F3B2F; /* deep natural text */
+}
+
+/* Animated Nature Bubble Background */
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 8px);
+  border-radius: 999px;
+  z-index: -1;
+  opacity: 0.6;
+
+  /* Nature gradient — flowing greens + warm highlight */
+  background: linear-gradient(
+    90deg,
+    #F4FFF6, /* mint whisper */
+    #C8F8DA, /* soft natural green */
+    #74A85C, /* grass light */
+    #4D7A38, /* grass medium */
+    #D8B08E, /* warm corgi accent */
+    #C8F8DA
+  );
+
+  background-size: 300% 100%;
+  animation: bubbleSlide 8s ease-in-out infinite;
+}
+
+@keyframes bubbleSlide {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Scope everything under the wrapper */
+.news-carousel-wrapper .p-carousel {
+  background: transparent;
+  border-radius: 32px;
+}
+
+/* Arrows (prev/next) */
+.news-carousel-wrapper .p-carousel-prev,
+.news-carousel-wrapper .p-carousel-next {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+  color: #94a3b8; /* slate-400 */
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.news-carousel-wrapper .p-carousel-prev:hover,
+.news-carousel-wrapper .p-carousel-next:hover {
+  background: #10b981;          /* emerald-500 */
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Indicators (dots) */
+.news-carousel-wrapper .p-carousel-indicators {
+  margin-top: 1.25rem;
+  gap: 0.5rem;
+}
+
+.news-carousel-wrapper .p-carousel-indicator button {
+  width: 18px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e2e8f0;          /* slate-200 */
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.news-carousel-wrapper .p-carousel-indicator.p-highlight button {
+  width: 30px;
+  background: #10b981;          /* emerald-500 */
+}
+.news-carousel-wrapper .p-carousel-indicator button {
+   background-color: #10b981;    
+}
+
+.p-button-text.p-button-secondary{
+   background-color: #10b981!;    
+}
+
+
+/* Request Quote Button */
+.zoo-btn .p-button {
+  background-color: #00994A !important; /* ZooHub green */
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 999px !important; /* rounded pill */
+  padding: 10px 22px !important;
+  transition: 0.2s ease-in-out;
+}
+
+.zoo-btn .p-button:hover {
+  background-color: #007A3D !important; /* darker green */
+}
+
+.zoo-btn .p-button:disabled {
+  background-color: #9bdab8 !important; /* disabled mint green */
+  cursor: not-allowed !important;
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #32C36C, #00994A);
+  transition: 0.2s ease-in-out;
+}
+
+.call-btn {
+  background: linear-gradient(135deg, #74A85C, #4D7A38);
+  transition: 0.2s ease-in-out;
+}
+
+.whatsapp-btn:hover,
+.call-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+
+.section {
+  @apply w-full mx-auto px-4 sm:px-6 lg:px-12 py-12;
+  position:relative;
+}

@@ -1,0 +1,49 @@
+<section>
+  <header class="py-12 text-center">
+    <h1
+      class="text-5xl font-extrabold bg-linear-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent tracking-tight font-['Poppins']">
+      Our Brand Portfolio
+    </h1>
+    <p class="mt-2 text-lg text-gray-600 font-['Inter']">
+      Discover the partners shaping the future.
+    </p>
+  </header>
+  <p-carousel [value]="brands() || []" [numVisible]="4" [numScroll]="1" [circular]="true" [autoplayInterval]="2500"
+    [responsiveOptions]="[
+      { breakpoint: '1400px', numVisible: 3, numScroll: 1 },
+      { breakpoint: '1024px', numVisible: 2, numScroll: 1 },
+      { breakpoint: '768px',  numVisible: 1, numScroll: 1 }
+  ]">
+    <ng-template let-brand pTemplate="item">
+      <div class="
+        border border-gray-200 rounded-2xl shadow-sm 
+        p-6 m-2 bg-white 
+        transition-all duration-300 ease-in-out 
+        hover:-translate-y-1 hover:shadow-xl
+        cursor-pointer
+      " (click)="navigateToWebsite(brand.website)">
+        <div class="flex justify-center mb-4">
+          <div class="w-20 h-20 rounded-full bg-gray-100 shadow-inner overflow-hidden flex items-center justify-center">
+            <img [src]="toImageUrl(brand.imageUrl)" [alt]="brand.name"
+              class="w-14 h-14 object-contain opacity-90 hover:opacity-100 transition" />
+          </div>
+        </div>
+        <h3 class="text-xl font-extrabold text-gray-900 text-center">
+          {{ brand.name }}
+        </h3>
+        <p class="text-sm text-gray-500 text-center mt-1">
+          Trusted Global Partner
+        </p>
+        <div class="text-center mt-5">
+          @if (brand.website) {
+          <span class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+            Visit Website →
+          </span>
+          } @else {
+          <span class="text-sm text-gray-400">No website</span>
+          }
+        </div>
+      </div>
+    </ng-template>
+  </p-carousel>
+</section>

@@ -1,0 +1,58 @@
+<section class="bg-slate-50 flex justify-center">
+  <div>
+    <div class="flex flex-col items-center gap-6">
+      <div class="flex items-center justify-center gap-6">
+        <span class="block text-slate-500 font-medium text-2xl sm:text-3xl mb-1 font-handwriting">
+          <em class="bubble not-italic text-slate-600">Shop by</em>
+        </span>
+        <span class="text-slate-500 font-medium text-2xl sm:text-3xl mb-1 font-handwriting">
+          Category
+        </span>
+      </div>
+
+      <p class="text-slate-500 text-lg max-w-xl mx-auto leading-relaxed text-center mb-4">
+        Quickly find food, treats, and essentials tailored to your pet's needs.
+      </p>
+    </div>
+    @if (loading()) {
+    <div class="flex justify-center items-center py-20">
+      <div class="animate-pulse flex flex-col items-center gap-3">
+        <div class="h-12 w-12 rounded-full bg-slate-200"></div>
+        <div class="text-slate-400 font-medium">Loading categories...</div>
+      </div>
+    </div>
+    }
+
+    @if (!loading() && rootCategories().length) {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12 justify-center py-8">
+      @for (category of rootCategories(); track category.id) {
+      <a (click)="onCategoryClick(category)"
+        class="group flex flex-col items-center gap-4 w-full max-w-[180px] cursor-pointer">
+        <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1
+                     bg-white shadow-md ring-1 ring-slate-200
+                     transition-all duration-300 ease-out
+                     group-hover:-translate-y-2 group-hover:shadow-xl 
+                     group-hover:ring-2 group-hover:ring-teal-400">
+          <img [src]="getCategoryImage(category)" [alt]="category.name"
+            class="w-full h-full object-cover rounded-full" />
+        </div>
+        <div class="flex flex-col items-center text-center gap-2">
+          <span class="text-lg font-bold text-slate-800 group-hover:text-teal-600 transition-colors">
+            {{ category.name }}
+          </span>
+          <span class="text-sm font-semibold text-teal-500 opacity-0 -translate-y-2
+                       transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            Browse →
+          </span>
+        </div>
+      </a>
+      }
+    </div>
+    }
+    @if (!loading() && !rootCategories().length) {
+    <div class="text-center py-12 bg-white rounded-xl border border-dashed border-slate-300">
+      <p class="text-slate-400">No categories found.</p>
+    </div>
+    }
+  </div>
+</section>

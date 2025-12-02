@@ -1,0 +1,27 @@
+<section class="relative h-[400px] overflow-hidden shadow-lg bg-slate-900/80
+         flex items-center gap-6 md:gap-10">
+  <div class="discount-img flex items-center justify-center h-full">
+    <img src="../../../../../assets/images/dry-food.jpg" alt="discount" class="h-full w-auto object-contain">
+  </div>
+  <div class="relative z-10 max-w-xl text-white space-y-3">
+    <h2 class="text-2xl md:text-3xl font-bold leading-snug">
+      {{ title }}
+      <span class="block text-amber-200">
+        {{ titleAccent }}
+      </span>
+    </h2>
+    <p class="text-sm md:text-base text-slate-100/85">
+      {{ description }}
+    </p>
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <button class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
+               text-slate-950 shadow-md hover:shadow-lg transition cursor-pointer
+               bg-amber-500" type="button">
+        <a routerLink="/discounts">
+          {{ ctaText }}
+        </a>
+        <span class="pi pi-arrow-right text-xs"></span>
+      </button>
+    </div>
+  </div>
+</section>

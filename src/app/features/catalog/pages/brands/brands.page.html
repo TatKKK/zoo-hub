@@ -1,0 +1,84 @@
+<section>
+  <header class="mb-10 text-center">
+    <p class="text-xs font-semibold tracking-[0.25em] text-sky-600 uppercase mb-3">
+      Our Brands
+    </p>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-slate-900 mb-4">
+      Trusted brands for your pet’s wellbeing
+    </h1>
+    <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+      We collaborate only with carefully selected manufacturers who meet strict quality,
+      safety and nutrition standards. Every brand on ZooHub is verified and trusted.
+    </p>
+  </header>
+
+  <div class="trust-strip flex flex-wrap justify-center gap-3 mb-10">
+    <p-tag severity="success" value="Carefully selected partners"></p-tag>
+    <p-tag severity="info" value="Transparent sourcing"></p-tag>
+    <p-tag severity="warn" value="Quality-first policy"></p-tag>
+  </div>
+
+  @if (error && !loading) {
+  <div class="text-center text-sm text-red-500 mb-8">
+    {{ error }}
+  </div>
+  }
+
+  @if (loading) {
+  <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+    @for (s of [1,2,3,4,5,6]; track s) {
+    <div class="brand-card-skeleton">
+      <p-skeleton shape="circle" class="mb-4" width="4rem" height="4rem"></p-skeleton>
+      <p-skeleton width="60%" class="mb-2"></p-skeleton>
+      <p-skeleton width="90%" class="mb-1"></p-skeleton>
+      <p-skeleton width="70%"></p-skeleton>
+    </div>
+    }
+  </div>
+  }
+
+  @if (!loading && brands.length > 0) {
+  <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+    @for (brand of brands; track brand.id) {
+    <p-card class="brand-card" (click)="goToBrand(brand)">
+      <ng-template pTemplate="header">
+        <div class="brand-logo-wrapper">
+          <img [src]="toLogoUrl(brand)" [alt]="brand.name" class="brand-logo" />
+        </div>
+      </ng-template>
+
+      <div class="brand-content">
+        <h2 class="brand-name">
+          {{ brand.name }}
+        </h2>
+
+        @if (brand.country) {
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs uppercase tracking-wide text-slate-400">
+            Origin
+          </span>
+          <p-tag severity="info" [value]="brand.country"></p-tag>
+        </div>
+        }
+
+        @if (brand.website) {
+        <a [href]="brand.website" target="_blank" rel="noopener noreferrer" class="brand-link"
+          (click)="$event.stopPropagation()">
+          Visit official website
+        </a>
+        }
+      </div>
+
+      <ng-template pTemplate="footer">
+        <button pButton label="View products" class="w-full"
+          (click)="goToBrand(brand); $event.stopPropagation()"></button>
+      </ng-template>
+    </p-card>
+    }
+  </div>
+  }
+  @if (!loading && brands.length === 0 && !error) {
+  <div class="text-center text-sm text-slate-500 mt-8">
+    No brands found yet. Please check back soon.
+  </div>
+  }
